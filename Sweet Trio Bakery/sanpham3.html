@@ -1,0 +1,968 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Bánh Sinh Nhật Cổ Điển - Chiếc bánh sinh nhật mang phong cách cổ điển với cốt bánh bông lan mềm mịn và kem bơ Pháp tại Sweet Trio Bakery."
+    />
+    <link rel="icon" type="image/png" href="images/logo1.png" />
+    <title>Bánh Sinh Nhật Cổ Điển - Sweet Trio Bakery</title>
+    <link rel="stylesheet" href="bootstrap/icons/bootstrap-icons.css" />
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav class="navbar-custom-v2 fixed-top">
+      <div class="container navbar-v2-inner">
+        <a href="index.html" class="navbar-v2-brand">
+          <img
+            src="images/logo1.png"
+            alt="Sweet House Logo"
+            class="brand-icon"
+          />
+        </a>
+
+        <ul class="navbar-v2-nav d-none d-lg-flex">
+          <li><a href="index.html" class="nav-v2-link">Trang Chủ</a></li>
+          <li><a href="about.html" class="nav-v2-link">Giới Thiệu</a></li>
+          <li><a href="products.html" class="nav-v2-link">Sản Phẩm</a></li>
+          <li><a href="news.html" class="nav-v2-link">Tin Tức</a></li>
+          <li><a href="contact.html" class="nav-v2-link">Liên Hệ</a></li>
+        </ul>
+
+        <div class="navbar-v2-actions">
+          <div class="dropdown" id="cartNavContainer">
+            <a
+              href="#"
+              class="action-icon-wrap"
+              id="cartDropdownToggle"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <i class="bi bi-cart3"></i>
+              <span class="cart-badge" id="cartBadgeCount">0</span>
+            </a>
+            <div
+              class="dropdown-menu dropdown-menu-end shadow p-0"
+              id="miniCartDropdown"
+            >
+              <div class="p-3 border-bottom">
+                <h6 class="mb-0 fw-bold">
+                  <i class="bi bi-cart3 me-2"></i>Giỏ Hàng Của Bạn
+                </h6>
+              </div>
+              <div
+                id="miniCartItems"
+                class="px-3 py-2 mini-cart-items-scroll"
+              ></div>
+              <div
+                class="p-3 border-top bg-light d-flex justify-content-between align-items-center"
+              >
+                <span class="fw-bold"
+                  >Tổng:
+                  <span id="miniCartTotal" class="text-accent"
+                    >0 VNĐ</span
+                  ></span
+                >
+                <a href="cart.html" class="btn btn-sm stb-btn stb-btn-secondary"
+                  >Xem Giỏ Hàng</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="dropdown" id="avatarNavContainer" style="display: none">
+            <a
+              href="#"
+              class="action-icon-wrap"
+              id="avatarDropdown"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <i class="bi bi-person-circle"></i>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end shadow">
+              <li>
+                <a class="dropdown-item" href="profile.html"
+                  ><i class="bi bi-person me-2"></i>Xem Profile</a
+                >
+              </li>
+              <li><hr class="dropdown-divider" /></li>
+              <li>
+                <a
+                  class="dropdown-item text-danger"
+                  href="#"
+                  onclick="handleLogout(event)"
+                  ><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <a
+            href="login.html"
+            class="stb-btn stb-btn-primary stb-btn-pill d-none d-lg-block"
+            id="authNavContainer"
+            >Đăng Nhập</a
+          >
+
+          <button
+            class="navbar-v2-toggler d-lg-none"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarV2Mobile"
+          >
+            <i class="bi bi-list"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="collapse navbar-collapse" id="navbarV2Mobile">
+        <div class="navbar-v2-mobile p-4">
+          <ul class="list-unstyled">
+            <li>
+              <a href="index.html" class="nav-v2-link d-block py-2"
+                >Trang Chủ</a
+              >
+            </li>
+            <li>
+              <a href="about.html" class="nav-v2-link d-block py-2"
+                >Giới Thiệu</a
+              >
+            </li>
+            <li>
+              <a href="products.html" class="nav-v2-link d-block py-2"
+                >Sản Phẩm</a
+              >
+            </li>
+            <li>
+              <a href="news.html" class="nav-v2-link d-block py-2">Tin Tức</a>
+            </li>
+            <li>
+              <a href="contact.html" class="nav-v2-link d-block py-2"
+                >Liên Hệ</a
+              >
+            </li>
+            <li><hr class="my-3 opacity-25" /></li>
+            <li>
+              <a
+                href="login.html"
+                class="stb-btn stb-btn-primary stb-btn-pill w-100 text-center"
+                >Đăng Nhập</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="page-content-wrapper pb-5">
+      <div class="container">
+        <nav aria-label="breadcrumb" class="mb-4">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Trang Chủ</a></li>
+            <li class="breadcrumb-item">
+              <a href="products.html">Sản Phẩm</a>
+            </li>
+            <li class="breadcrumb-item active">Bánh Sinh Nhật Cổ Điển</li>
+          </ol>
+        </nav>
+
+        <div class="row g-5 align-items-start">
+          <div class="col-lg-5">
+            <div class="stb-main-view-wrapper">
+              <img
+                id="mainProductImg"
+                src="images/cake5.jpg"
+                alt="Bánh Sinh Nhật Cổ Điển"
+                class="w-100 h-100"
+                style="object-fit: cover"
+              />
+
+              <div class="stb-3d-viewer-overlay">
+                <div style="transform: scale(0.7); margin-top: -20px">
+                  <div class="stb-3d-container" style="padding: 100px 0">
+                    <div class="stb-3d-cube-wrapper">
+                      <div class="stb-3d-cube">
+                        <div class="stb-3d-face front">
+                          <img src="images/cake5.jpg" alt="F1" />
+                        </div>
+                        <div class="stb-3d-face back">
+                          <img src="images/cake5.jpg" alt="F2" />
+                        </div>
+                        <div class="stb-3d-face right">
+                          <img src="images/cake5.jpg" alt="F3" />
+                        </div>
+                        <div class="stb-3d-face left">
+                          <img src="images/cake5.jpg" alt="F4" />
+                        </div>
+                        <div class="stb-3d-face top">
+                          <img src="images/cake5.jpg" alt="F5" />
+                        </div>
+                        <div class="stb-3d-face bottom">
+                          <img src="images/cake5.jpg" alt="F6" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="position-absolute bottom-0 w-100 text-center pb-3 text-muted small"
+                  style="pointer-events: none"
+                >
+                  <i class="bi bi-info-circle me-1"></i> Di chuột để xoay bánh
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex gap-3 mt-3 flex-wrap">
+              <div
+                class="thumbnail-img"
+                onclick="changeImg('images/cake5.jpg', this)"
+                style="
+                  width: 80px;
+                  height: 80px;
+                  border-radius: var(--radius-sm);
+                  overflow: hidden;
+                  cursor: pointer;
+                  border: 3px solid var(--clr-secondary);
+                  flex-shrink: 0;
+                "
+              >
+                <img
+                  src="images/cake5.jpg"
+                  class="w-100 h-100"
+                  style="object-fit: cover"
+                />
+              </div>
+              <div
+                class="thumbnail-img d-flex flex-column align-items-center justify-content-center"
+                onclick="changeImg('3d', this)"
+                style="
+                  width: 80px;
+                  height: 80px;
+                  border-radius: var(--radius-sm);
+                  overflow: hidden;
+                  cursor: pointer;
+                  border: 3px solid transparent;
+                  flex-shrink: 0;
+                  opacity: 0.7;
+                  background: var(--clr-surface-low);
+                  color: var(--clr-secondary);
+                  font-size: 1.5rem;
+                "
+              >
+                <i class="bi bi-box"></i>
+                <span
+                  style="
+                    font-size: 0.6rem;
+                    font-weight: 800;
+                    text-transform: uppercase;
+                    margin-top: -5px;
+                  "
+                  >3D VIEW</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <span
+              class="badge rounded-pill mb-3"
+              style="
+                background: var(--clr-primary-container);
+                color: var(--clr-primary);
+                font-size: 0.8rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+                padding: 6px 16px;
+              "
+              >🎂 Bánh Sinh Nhật</span
+            >
+            <h1
+              class="font-headline fw-black mb-2"
+              style="
+                font-size: clamp(1.8rem, 4vw, 2.8rem);
+                color: var(--clr-on-surface);
+                line-height: 1.2;
+              "
+            >
+              Bánh Sinh Nhật Cổ Điển
+            </h1>
+
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <div class="d-flex align-items-center gap-1" id="starRating">
+                <i
+                  class="bi bi-star-fill star-interactive"
+                  data-val="1"
+                  style="font-size: 1.3rem"
+                ></i>
+                <i
+                  class="bi bi-star-fill star-interactive"
+                  data-val="2"
+                  style="font-size: 1.3rem"
+                ></i>
+                <i
+                  class="bi bi-star-fill star-interactive"
+                  data-val="3"
+                  style="font-size: 1.3rem"
+                ></i>
+                <i
+                  class="bi bi-star-fill star-interactive"
+                  data-val="4"
+                  style="font-size: 1.3rem"
+                ></i>
+                <i
+                  class="bi bi-star-fill star-interactive"
+                  data-val="5"
+                  style="font-size: 1.3rem"
+                ></i>
+              </div>
+              <span
+                style="color: var(--clr-on-surface-variant); font-size: 0.9rem"
+                >(15 đánh giá)</span
+              >
+            </div>
+
+            <div class="product-detail-price mb-4">
+              850.000đ
+              <span
+                style="
+                  font-size: 0.9rem;
+                  color: var(--clr-on-surface-variant);
+                  font-family: var(--font-body);
+                  font-weight: 400;
+                "
+                >/ cái (ổ 20cm)</span
+              >
+            </div>
+
+            <div class="row g-3 mb-4">
+              <div class="col-6">
+                <div
+                  class="d-flex align-items-center gap-2 p-3 rounded-3"
+                  style="background: var(--clr-surface-low)"
+                >
+                  <i
+                    class="bi bi-flower1"
+                    style="color: var(--clr-secondary); font-size: 1.2rem"
+                  ></i>
+                  <div>
+                    <div
+                      class="fw-bold"
+                      style="font-size: 0.85rem; color: var(--clr-on-surface)"
+                    >
+                      Nguyên Liệu Tươi
+                    </div>
+                    <div
+                      style="
+                        font-size: 0.75rem;
+                        color: var(--clr-on-surface-variant);
+                      "
+                    >
+                      100% tự nhiên
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div
+                  class="d-flex align-items-center gap-2 p-3 rounded-3"
+                  style="background: var(--clr-surface-low)"
+                >
+                  <i
+                    class="bi bi-clock"
+                    style="color: var(--clr-secondary); font-size: 1.2rem"
+                  ></i>
+                  <div>
+                    <div
+                      class="fw-bold"
+                      style="font-size: 0.85rem; color: var(--clr-on-surface)"
+                    >
+                      Giao Nhanh
+                    </div>
+                    <div
+                      style="
+                        font-size: 0.75rem;
+                        color: var(--clr-on-surface-variant);
+                      "
+                    >
+                      Trong 2 giờ
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div
+                  class="d-flex align-items-center gap-2 p-3 rounded-3"
+                  style="background: var(--clr-surface-low)"
+                >
+                  <i
+                    class="bi bi-fire"
+                    style="color: var(--clr-secondary); font-size: 1.2rem"
+                  ></i>
+                  <div>
+                    <div
+                      class="fw-bold"
+                      style="font-size: 0.85rem; color: var(--clr-on-surface)"
+                    >
+                      Nướng Hôm Nay
+                    </div>
+                    <div
+                      style="
+                        font-size: 0.75rem;
+                        color: var(--clr-on-surface-variant);
+                      "
+                    >
+                      Bánh tươi mỗi ngày
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div
+                  class="d-flex align-items-center gap-2 p-3 rounded-3"
+                  style="background: var(--clr-surface-low)"
+                >
+                  <i
+                    class="bi bi-gift"
+                    style="color: var(--clr-secondary); font-size: 1.2rem"
+                  ></i>
+                  <div>
+                    <div
+                      class="fw-bold"
+                      style="font-size: 0.85rem; color: var(--clr-on-surface)"
+                    >
+                      Hộp Quà Đẹp
+                    </div>
+                    <div
+                      style="
+                        font-size: 0.75rem;
+                        color: var(--clr-on-surface-variant);
+                      "
+                    >
+                      Gói riêng theo yêu cầu
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <h2
+                class="fw-bold mb-2"
+                style="font-size: 1rem; color: var(--clr-on-surface)"
+              >
+                Mô Tả Sản Phẩm
+              </h2>
+              <p style="color: var(--clr-on-surface-variant); line-height: 1.8">
+                Chiếc bánh sinh nhật mang phong cách cổ điển với cốt bánh bông
+                lan mềm mịn, phủ kem bơ Pháp béo ngậy và trang trí hoa tươi tinh
+                tế. Đây là lựa chọn hoàn hảo cho những dịp kỷ niệm trang trọng
+                và ấm cúng.
+              </p>
+            </div>
+
+            <div class="d-flex align-items-center gap-3 mb-4 flex-wrap">
+              <div class="qty-control">
+                <button class="qty-btn" id="productQtyMinus">−</button>
+                <span class="qty-num" id="productQtyNum">1</span>
+                <button class="qty-btn" id="productQtyPlus">+</button>
+              </div>
+              <button
+                class="btn stb-btn stb-btn-secondary flex-grow-1 py-3"
+                id="addToCartBtn"
+                data-id="sp3"
+                data-name="Bánh Sinh Nhật Cổ Điển"
+                data-price="850000"
+                data-img="images/cake5.jpg"
+              >
+                <i class="bi bi-cart-plus me-2"></i>Thêm Vào Giỏ Hàng
+              </button>
+            </div>
+
+            <p style="font-size: 0.8rem; color: var(--clr-on-surface-variant)">
+              SKU: STB-BSN-003 &nbsp;·&nbsp; Danh mục: Bánh Sinh Nhật
+              &nbsp;·&nbsp; Bảo quản: Ngăn mát 2–8°C, dùng trong 2 ngày
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-5">
+          <ul class="nav nav-tabs mb-4" id="productTabNav" role="tablist">
+            <li class="nav-item">
+              <button
+                class="nav-link active fw-bold"
+                id="tab-desc-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#tabDesc"
+                type="button"
+              >
+                Thông Tin Thêm
+              </button>
+            </li>
+            <li class="nav-item">
+              <button
+                class="nav-link fw-bold"
+                id="tab-review-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#tabReview"
+                type="button"
+              >
+                Đánh Giá (15)
+              </button>
+            </li>
+          </ul>
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="tabDesc">
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <h3
+                    class="fw-bold mb-3"
+                    style="font-size: 1rem; color: var(--clr-primary)"
+                  >
+                    Thành Phần
+                  </h3>
+                  <ul
+                    style="color: var(--clr-on-surface-variant); line-height: 2"
+                  >
+                    <li>Bột mì hữu cơ cao cấp</li>
+                    <li>Trứng gà tươi trang trại</li>
+                    <li>Đường mía tinh khiết</li>
+                    <li>Kem bơ Pháp cao cấp</li>
+                    <li>Hoa tươi trang trí theo mùa</li>
+                    <li>Vani chiết xuất tự nhiên</li>
+                  </ul>
+                </div>
+                <div class="col-md-6">
+                  <h3
+                    class="fw-bold mb-3"
+                    style="font-size: 1rem; color: var(--clr-primary)"
+                  >
+                    Thông Tin Dinh Dưỡng
+                  </h3>
+                  <table class="table table-sm" style="font-size: 0.9rem">
+                    <tbody>
+                      <tr>
+                        <td style="color: var(--clr-on-surface-variant)">
+                          Calo:
+                        </td>
+                        <td class="fw-bold">~450 kcal / miếng (100g)</td>
+                      </tr>
+                      <tr>
+                        <td style="color: var(--clr-on-surface-variant)">
+                          Carbohydrates:
+                        </td>
+                        <td class="fw-bold">55g</td>
+                      </tr>
+                      <tr>
+                        <td style="color: var(--clr-on-surface-variant)">
+                          Chất béo:
+                        </td>
+                        <td class="fw-bold">22g</td>
+                      </tr>
+                      <tr>
+                        <td style="color: var(--clr-on-surface-variant)">
+                          Protein:
+                        </td>
+                        <td class="fw-bold">6g</td>
+                      </tr>
+                      <tr>
+                        <td style="color: var(--clr-on-surface-variant)">
+                          Đường:
+                        </td>
+                        <td class="fw-bold">35g</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <p
+                    style="
+                      font-size: 0.8rem;
+                      color: var(--clr-on-surface-variant);
+                    "
+                  >
+                    * Giá trị dinh dưỡng ước tính trên mỗi khẩu phần 100g.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="tabReview">
+              <div class="row g-4 mb-4">
+                <div class="col-md-4 col-lg-3">
+                  <div
+                    class="text-center p-4"
+                    style="
+                      background: var(--clr-surface-low);
+                      border-radius: var(--radius-md);
+                    "
+                  >
+                    <div
+                      class="fw-black mb-1"
+                      style="
+                        font-size: 4rem;
+                        color: var(--clr-secondary);
+                        font-family: var(--font-headline);
+                        line-height: 1;
+                      "
+                    >
+                      5.0
+                    </div>
+                    <div class="text-warning mb-1">★★★★★</div>
+                    <p
+                      style="
+                        font-size: 0.85rem;
+                        color: var(--clr-on-surface-variant);
+                      "
+                    >
+                      15 đánh giá
+                    </p>
+                  </div>
+                </div>
+                <div class="col-md-8 col-lg-9">
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <div
+                        class="stb-card stb-card-interactive testimonial-layout"
+                      >
+                        <div class="stb-stars">★★★★★</div>
+                        <p>
+                          "Bánh đẹp xuất sắc, kem bơ rất thơm và không bị quá
+                          ngấy. Gia đình mình rất hài lòng."
+                        </p>
+                        <div class="stb-reviewer">
+                          <div class="stb-reviewer-avatar">👩</div>
+                          <div>
+                            <strong>Minh Anh</strong><span>Quận 2, TP.HCM</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                style="
+                  background: var(--clr-surface-low);
+                  border-radius: var(--radius-md);
+                  padding: 1.75rem;
+                "
+              >
+                <h3
+                  class="fw-bold mb-3"
+                  style="font-size: 1rem; color: var(--clr-on-surface)"
+                >
+                  Viết Đánh Giá Của Bạn
+                </h3>
+                <form id="reviewForm">
+                  <div class="mb-3">
+                    <label class="form-label">Đánh Giá Sao</label>
+                    <div
+                      class="d-flex gap-2"
+                      style="font-size: 1.5rem; color: var(--clr-secondary)"
+                      id="reviewStars"
+                    >
+                      <i
+                        class="bi bi-star"
+                        data-v="1"
+                        style="cursor: pointer"
+                      ></i>
+                      <i
+                        class="bi bi-star"
+                        data-v="2"
+                        style="cursor: pointer"
+                      ></i>
+                      <i
+                        class="bi bi-star"
+                        data-v="3"
+                        style="cursor: pointer"
+                      ></i>
+                      <i
+                        class="bi bi-star"
+                        data-v="4"
+                        style="cursor: pointer"
+                      ></i>
+                      <i
+                        class="bi bi-star"
+                        data-v="5"
+                        style="cursor: pointer"
+                      ></i>
+                    </div>
+                  </div>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label for="reviewName" class="form-label">Họ Tên</label>
+                      <input
+                        type="text"
+                        id="reviewName"
+                        class="form-control"
+                        placeholder="Nguyễn Văn A"
+                      />
+                    </div>
+                    <div class="col-md-6">
+                      <label for="reviewEmail" class="form-label">Email</label>
+                      <input
+                        type="email"
+                        id="reviewEmail"
+                        class="form-control"
+                        placeholder="you@email.com"
+                      />
+                    </div>
+                    <div class="col-12">
+                      <textarea
+                        id="reviewContent"
+                        class="form-control"
+                        rows="4"
+                        placeholder="Chia sẻ cảm nhận của bạn về sản phẩm..."
+                      ></textarea>
+                    </div>
+                    <div class="col-12">
+                      <button
+                        type="submit"
+                        class="btn stb-btn stb-btn-secondary"
+                      >
+                        <i class="bi bi-send me-2"></i>Gửi Đánh Giá
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="mt-5">
+          <h2
+            class="font-headline fw-black mb-4"
+            style="color: var(--clr-on-background)"
+          >
+            Sản Phẩm Liên Quan
+          </h2>
+          <div class="row g-4">
+            <div class="col-6 col-md-3">
+              <div class="cake-card text-center p-3">
+                <div
+                  style="
+                    height: 180px;
+                    overflow: hidden;
+                    border-radius: var(--radius-sm);
+                    margin-bottom: 1rem;
+                  "
+                >
+                  <img
+                    src="images/cake4.jpg"
+                    class="w-100 h-100"
+                    style="object-fit: cover"
+                  />
+                </div>
+                <h3
+                  class="font-headline fw-bold mb-1"
+                  style="font-size: 0.95rem"
+                >
+                  Bánh Su Kem Dâu
+                </h3>
+                <div class="fw-black mb-2" style="color: var(--clr-secondary)">
+                  150.000đ
+                </div>
+                <a
+                  href="sanpham2.html"
+                  class="btn stb-btn stb-btn-outline w-100"
+                  style="font-size: 0.85rem"
+                  >Xem Chi Tiết</a
+                >
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="cake-card text-center p-3">
+                <div
+                  style="
+                    height: 180px;
+                    overflow: hidden;
+                    border-radius: var(--radius-sm);
+                    margin-bottom: 1rem;
+                  "
+                >
+                  <img
+                    src="images/cake2.jpg"
+                    class="w-100 h-100"
+                    style="object-fit: cover"
+                  />
+                </div>
+                <h3
+                  class="font-headline fw-bold mb-1"
+                  style="font-size: 0.95rem"
+                >
+                  Midnight Ganache
+                </h3>
+                <div class="fw-black mb-2" style="color: var(--clr-secondary)">
+                  520.000đ
+                </div>
+                <a
+                  href="sanpham4.html"
+                  class="btn stb-btn stb-btn-outline w-100"
+                  style="font-size: 0.85rem"
+                  >Xem Chi Tiết</a
+                >
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="cake-card text-center p-3">
+                <div
+                  style="
+                    height: 180px;
+                    overflow: hidden;
+                    border-radius: var(--radius-sm);
+                    margin-bottom: 1rem;
+                  "
+                >
+                  <img
+                    src="images/cake1.jpg"
+                    class="w-100 h-100"
+                    style="object-fit: cover"
+                  />
+                </div>
+                <h3
+                  class="font-headline fw-bold mb-1"
+                  style="font-size: 0.95rem"
+                >
+                  Bánh Kem Dâu Tây
+                </h3>
+                <div class="fw-black mb-2" style="color: var(--clr-secondary)">
+                  850.000đ
+                </div>
+                <a
+                  href="sanpham5.html"
+                  class="btn stb-btn stb-btn-outline w-100"
+                  style="font-size: 0.85rem"
+                  >Xem Chi Tiết</a
+                >
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="cake-card text-center p-3">
+                <div
+                  style="
+                    height: 180px;
+                    overflow: hidden;
+                    border-radius: var(--radius-sm);
+                    margin-bottom: 1rem;
+                  "
+                >
+                  <img
+                    src="images/cake3.jpg"
+                    class="w-100 h-100"
+                    style="object-fit: cover"
+                  />
+                </div>
+                <h3
+                  class="font-headline fw-bold mb-1"
+                  style="font-size: 0.95rem"
+                >
+                  Bánh Cupcake Pastel
+                </h3>
+                <div class="fw-black mb-2" style="color: var(--clr-secondary)">
+                  90.000đ
+                </div>
+                <a
+                  href="sanpham1.html"
+                  class="btn stb-btn stb-btn-outline w-100"
+                  style="font-size: 0.85rem"
+                  >Xem Chi Tiết</a
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-4">
+            <img
+              src="images/logo1.png"
+              alt="Sweet Trio Bakery Logo"
+              class="footer-logo mb-3"
+            />
+            <p>
+              Nơi những giấc mơ ngọt ngào trở thành hiện thực qua từng chiếc
+              bánh artisanal được nướng tươi mỗi ngày.
+            </p>
+            <div class="footer-social-icons">
+              <a
+                href="https://www.facebook.com/Bapsxinkiu"
+                class="footer-social-link"
+                title="Facebook"
+                ><i class="bi bi-facebook"></i
+              ></a>
+              <a
+                href="https://www.instagram.com/nqoc.nahzz/"
+                class="footer-social-link"
+                title="Instagram"
+                ><i class="bi bi-instagram"></i
+              ></a>
+              <a
+                href="https://www.tiktok.com/@nacileng"
+                class="footer-social-link"
+                title="TikTok"
+                ><i class="bi bi-tiktok"></i
+              ></a>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-2">
+            <h5 class="mb-3">Khám Phá</h5>
+            <ul class="list-unstyled" style="line-height: 2">
+              <li><a href="index.html">Trang Chủ</a></li>
+              <li><a href="about.html">Giới Thiệu</a></li>
+              <li><a href="products.html">Sản Phẩm</a></li>
+              <li><a href="news.html">Tin Tức</a></li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-md-2">
+            <h5 class="mb-3">Hỗ Trợ</h5>
+            <ul class="list-unstyled" style="line-height: 2">
+              <li><a href="contact.html">Liên Hệ</a></li>
+              <li><a href="sitemap.html">Sitemap</a></li>
+              <li><a href="cart.html">Giỏ Hàng</a></li>
+              <li><a href="login.html">Đăng Nhập</a></li>
+            </ul>
+          </div>
+
+          <div class="col-md-4">
+            <h5 class="mb-3">Bản Tin Ngọt Ngào</h5>
+            <p>Đăng ký để nhận tin về bánh mới và ưu đãi đặc biệt.</p>
+            <div class="footer-newsletter">
+              <input
+                type="email"
+                placeholder="Email của bạn..."
+                aria-label="Email đăng ký nhận tin"
+              />
+              <button type="button">Gửi</button>
+            </div>
+          </div>
+        </div>
+
+        <hr class="mt-5 footer-divider" />
+        <div class="text-center opacity-75 small">
+          <p class="mb-0">
+            © 2026 Sweet Trio Bakery. Crafted with artisanal love. — Website
+            Demo
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="jquery/jquery.min.js"></script>
+    <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
